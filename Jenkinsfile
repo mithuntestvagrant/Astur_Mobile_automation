@@ -13,6 +13,7 @@ parameters {
 
 environment {
     ANDROID_HOME = "/Users/mithunkumarmishra/Library/Android/sdk"
+    ANDROID_SDK_ROOT = "/Users/mithunkumarmishra/Library/Android/sdk"
     PATH = "/opt/homebrew/bin:${ANDROID_HOME}/platform-tools:${ANDROID_HOME}/emulator:${env.PATH}"
 }
 
@@ -35,7 +36,17 @@ stages {
                     sleep 10
                 done
 
-                sleep 5
+                echo "Android boot completed"
+
+                while ! adb shell pm list packages > /dev/null 2>&1; do
+                    sleep 5
+                done
+
+                echo "Android package manager ready"
+
+                sleep 30
+
+                adb devices
             '''
         }
     }
