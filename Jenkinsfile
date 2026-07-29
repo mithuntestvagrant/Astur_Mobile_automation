@@ -3,6 +3,14 @@ pipeline {
 
 agent any
 
+parameters {
+    string(
+        name: 'TEST_FILE',
+        defaultValue: 'specs/asturapp.test.ts',
+        description: 'Enter the Astur test spec file to run'
+    )
+}
+
 environment {
     ANDROID_HOME = "/Users/mithunkumarmishra/Library/Android/sdk"
     ANDROID_SDK_ROOT = "/Users/mithunkumarmishra/Library/Android/sdk"
@@ -52,9 +60,9 @@ stages {
         }
     }
 
-    stage('Run Astur Tests') {
+    stage('Run Astur Test') {
         steps {
-            sh 'npx astur-mobile test'
+            sh "npx astur-mobile test ${params.TEST_FILE}"
         }
     }
 }
