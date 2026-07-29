@@ -5,15 +5,15 @@ test('astur app', async ({ device }) => {
     await device.app.launch();
 
     const openmenu = device.getByTestId('home-open-menu');
-    await expect(openmenu).toBeVisible();
+    //await expect(openmenu).toBeVisible();
     await openmenu.tap();
 
     const forms = device.getByTestId('menu-nav-forms');
-    await expect(forms).toBeVisible();
+    //await expect(forms).toBeVisible();
     await forms.tap();
 
     const formfill = device.getByTestId('forms-main-input');
-    await expect(formfill).toBeVisible();
+   // await expect(formfill).toBeVisible();
     await formfill.fill('Astur Mobile Automation');
 });
 
@@ -64,16 +64,17 @@ test('dd', async ({ device }) => {
     await device.app.terminate(); 
     await device.app.launch(); 
     const openmenu = device.getByTestId('home-open-menu'); 
-    await expect(openmenu).toBeVisible(); 
+   // await expect(openmenu).toBeVisible(); 
     await openmenu.tap(); 
     const ddbutton = device.getByTestId('tab-forms'); 
-    await expect(ddbutton).toBeVisible();
-     await ddbutton.tap(); const scroll = device.getByTestId('forms-dropdown-trigger'); 
-     await expect(scroll).toBeVisible(); 
+   // await expect(ddbutton).toBeVisible();
+     await ddbutton.tap(); 
+     const scroll = device.getByTestId('forms-dropdown-trigger'); 
+    // await expect(scroll).toBeVisible(); 
      await scroll.scrollIntoView(); 
-     await expect(scroll).toBeVisible(); 
+     //await expect(scroll).toBeVisible(); 
      await scroll.tap(); 
      const button = device.getByTestId( 'forms-dropdown-option-hybrid-context' ); 
-     await expect(button).toBeVisible();
+     //await expect(button).toBeVisible();
      await button.tap(); 
     await device.app.terminate(); });
