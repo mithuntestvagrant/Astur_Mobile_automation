@@ -47,7 +47,7 @@ stages {
             sh '''
                 emulator -list-avds
 
-                nohup emulator -avd Pixel_4 -no-window -no-audio -no-snapshot > emulator.log 2>&1 &
+                nohup emulator -avd Pixel_4 -no-audio -no-snapshot > emulator.log 2>&1 &
 
                 adb wait-for-device
 
