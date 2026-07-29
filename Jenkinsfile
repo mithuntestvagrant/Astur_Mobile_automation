@@ -35,7 +35,7 @@ stages {
                     sleep 10
                 done
 
-                sleep 10
+                sleep 5
             '''
         }
     }
