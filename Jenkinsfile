@@ -1,6 +1,6 @@
 pipeline {
 
-```
+
 agent any
 
 parameters {
@@ -52,6 +52,6 @@ post {
         sh 'adb emu kill || true'
     }
 }
-```
+
 
 }
