@@ -32,10 +32,10 @@ stages {
                 adb wait-for-device
 
                 while [ "$(adb shell getprop sys.boot_completed | tr -d '\\r')" != "1" ]; do
-                    sleep 40
+                    sleep 10
                 done
 
-                sleep 40
+                sleep 10
             '''
         }
     }
