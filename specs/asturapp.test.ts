@@ -3,12 +3,16 @@ import{test,expect}from '@astur-mobile/test';
 test('astur app',async({device})=>{
 await device.app.launch();
 
-const openmenu=await device.getByTestId('home-open-menu')
+const openmenu = device.getByTestId('home-open-menu');
+await expect(openmenu).toBeVisible();
 await openmenu.tap();
-const forms=await device.getByTestId('menu-nav-forms')
-await expect(forms).toBeVisible();  
+
+const forms = device.getByTestId('menu-nav-forms');
+await expect(forms).toBeVisible();
 await forms.tap();
-const formfill=await device.getByTestId('forms-main-input')
+
+const formfill = device.getByTestId('forms-main-input');
+await expect(formfill).toBeVisible();
 await formfill.fill('Astur Mobile Automation');
 
 
