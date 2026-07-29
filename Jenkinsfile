@@ -1,42 +1,24 @@
 pipeline {
 
-
+```
 agent any
 
 parameters {
     string(
         name: 'TEST_FILE',
         defaultValue: 'specs/asturapp.test.ts',
-        description: 'Enter the Astur test spec file to run'
+        description: 'Astur test file'
     )
 }
 
 environment {
     ANDROID_HOME = "/Users/mithunkumarmishra/Library/Android/sdk"
-    ANDROID_SDK_ROOT = "/Users/mithunkumarmishra/Library/Android/sdk"
     PATH = "/opt/homebrew/bin:${ANDROID_HOME}/platform-tools:${ANDROID_HOME}/emulator:${env.PATH}"
 }
 
 stages {
 
-    stage('Checkout') {
-        steps {
-            checkout scm
-        }
-    }
-
-    stage('Check Environment') {
-        steps {
-            sh '''
-                node -v
-                npm -v
-                adb version
-                emulator -version
-            '''
-        }
-    }
-
-    stage('Install Dependencies') {
+    stage('Install') {
         steps {
             sh 'npm ci'
         }
@@ -45,8 +27,6 @@ stages {
     stage('Start Emulator') {
         steps {
             sh '''
-                emulator -list-avds
-
                 nohup emulator -avd Pixel_4 -no-audio -no-snapshot > emulator.log 2>&1 &
 
                 adb wait-for-device
@@ -55,7 +35,7 @@ stages {
                     sleep 5
                 done
 
-                adb devices
+                sleep 15
             '''
         }
     }
@@ -72,6 +52,6 @@ post {
         sh 'adb emu kill || true'
     }
 }
-
+```
 
 }
