@@ -32,3 +32,9 @@ test('date flow',async({device})=>{
           const seldate=await device.getByLabel('10 August 2026')
           await seldate.tap();
 })
+
+
+
+
+
+
